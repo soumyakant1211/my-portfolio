@@ -97,11 +97,11 @@ test.describe('Portfolio E2E Tests', () => {
   test('resume download link is present and correct', async ({ page }) => {
     const resumeLink = page.getByRole('link', { name: /Resume/i }).first();
     await expect(resumeLink).toBeVisible();
-    await expect(resumeLink).toHaveAttribute('href', /Soumyakant_Tripathy_SDET_Resume.pdf/);
+    await expect(resumeLink).toHaveAttribute('href', /Soumyakant_Tripathy_Resume\.pdf/);
   });
 
   test('resume PDF and award photos are served', async ({ page, request }) => {
-    const resume = await request.get('/Soumyakant_Tripathy_SDET_Resume.pdf');
+    const resume = await request.get('/Soumyakant_Tripathy_Resume.pdf');
     expect(resume.ok()).toBeTruthy();
     expect(resume.headers()['content-type']).toContain('pdf');
 

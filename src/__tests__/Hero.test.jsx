@@ -11,14 +11,14 @@ describe('Hero Component', () => {
       expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Soumyakant Tripathy');
       expect(screen.getByText(PROFILE.title)).toBeInTheDocument();
       expect(screen.getByText('Class')).toBeInTheDocument();
-      expect(screen.getByText('Backend · Automation · Cloud')).toBeInTheDocument();
+      expect(screen.getByText(PROFILE.classes.join(' · '))).toBeInTheDocument();
       expect(screen.getByText(PROFILE.currentQuest)).toBeInTheDocument();
     });
 
     it('shows XP worked out from the career start date, and no Level stat', () => {
       renderWithMode(<Hero />);
       expect(screen.getByText('XP').nextSibling).toHaveTextContent(/^\d+\+ years?$/);
-      expect(screen.queryByText(/level/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/^level$/i)).not.toBeInTheDocument();
     });
 
     it('lists every focus area under System Status', () => {

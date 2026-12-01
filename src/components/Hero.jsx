@@ -114,10 +114,14 @@ const PlayHero = () => {
           ))}
         </ul>
 
-        <dl className="mt-6 grid grid-cols-2 gap-4 pt-5 border-t border-line font-mono text-xs">
+        <dl className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 pt-5 border-t border-line font-mono text-xs">
           <div>
             <dt className="tracking-[0.25em] uppercase text-muted">Uptime</dt>
             <dd className="mt-1 text-sm font-bold text-ink">{formatUptime(career)}</dd>
+          </div>
+          <div>
+            <dt className="tracking-[0.25em] uppercase text-muted">Region</dt>
+            <dd className="mt-1 text-sm font-bold text-ink">{PROFILE.location}</dd>
           </div>
           <div>
             <dt className="tracking-[0.25em] uppercase text-muted">Links</dt>
@@ -144,6 +148,7 @@ const RecruiterHero = () => (
       <p className="text-xl sm:text-2xl font-bold text-body">
         {PROFILE.title} <span className="text-muted font-semibold">· {classLine}</span>
       </p>
+      <p className="text-sm font-semibold text-muted">{PROFILE.location}</p>
     </div>
 
     <p className="text-lg text-body leading-relaxed max-w-2xl">{PROFILE.summary}</p>

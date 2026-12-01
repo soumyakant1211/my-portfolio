@@ -1,4 +1,5 @@
-import { PROFILE } from '../data/profile';
+// Explicit .js extension so scripts/build-resume.mjs can import this in plain Node
+import { PROFILE } from '../data/profile.js';
 
 /**
  * Whole years and leftover months between the career start date and `now`.

@@ -1,15 +1,17 @@
-import { Bug, Code2, GitBranch, Webhook, Cloud, GitFork, Swords } from 'lucide-react';
+import { Bug, Code2, Layers, Database, Cloud, Monitor, GitBranch, BrainCircuit, Swords } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { SKILLS, SKILL_TIERS, LOADOUT } from '../data/skills';
 import { useMode } from '../context/mode';
 
 const SLOT_ICONS = {
-  Automation: Bug,
+  'AI & LLMs': BrainCircuit,
   Languages: Code2,
-  'CI/CD': GitBranch,
-  Cloud,
-  'API Testing': Webhook,
-  'Tools & VCS': GitFork,
+  'Frontend & Backend': Layers,
+  Databases: Database,
+  'Cloud & DevOps': Cloud,
+  Testing: Bug,
+  'Tools & Practices': GitBranch,
+  'Operating Systems': Monitor,
 };
 
 const Skills = ({ index }) => {
@@ -20,7 +22,7 @@ const Skills = ({ index }) => {
       <SectionHeading index={index} play="Skills" plain="Skills" tagline="proficiency & loadout" icon={Swords} />
 
       {/* Tiered skills, each backed by evidence instead of a made-up percentage */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
         {SKILL_TIERS.map((tier) => (
           <div key={tier.id} className="panel p-6 md:p-8">
             <h3 className="flex items-center gap-2 mb-5 text-lg font-bold text-ink play:font-mono play:uppercase play:tracking-widest play:text-base">
@@ -29,8 +31,8 @@ const Skills = ({ index }) => {
             </h3>
             <ul className="space-y-4">
               {SKILLS.filter((skill) => skill.tier === tier.id).map((skill) => (
-                <li key={skill.name} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
-                  <span className="font-bold text-ink sm:w-52 shrink-0 play:font-mono play:text-sm">{skill.name}</span>
+                <li key={skill.name} className="flex flex-col gap-1">
+                  <span className="font-bold text-ink play:font-mono play:text-sm">{skill.name}</span>
                   {skill.evidence && <span className="text-sm text-body leading-relaxed">{skill.evidence}</span>}
                 </li>
               ))}
@@ -47,7 +49,7 @@ const Skills = ({ index }) => {
           'Toolbox'
         )}
       </h3>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
         {LOADOUT.map(({ slot, items }) => {
           const Icon = SLOT_ICONS[slot] ?? Code2;
           return (

@@ -26,8 +26,8 @@ const Contact = ({ index }) => {
 
         <p className="text-body max-w-xl mb-10 text-lg leading-relaxed">
           {isPlay
-            ? `${PROFILE.title} · ${PROFILE.classes.join(' · ')}. Ready for backend, automation and cloud quests — send an invite.`
-            : "I'm exploring new engineering roles across backend, automation and cloud. Whether you're building scalable services, test platforms or AI-assisted tooling, my inbox is always open."}
+            ? `${PROFILE.title} · ${PROFILE.classes.join(' · ')}. Ready for full stack, cloud and AI quests — send an invite.`
+            : "I'm exploring new engineering roles across full stack development, cloud and AI. Whether you're building web products, scalable backend services or AI-powered tools, my inbox is always open."}
         </p>
 
         <a

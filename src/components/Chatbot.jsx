@@ -210,7 +210,7 @@ const Chatbot = () => {
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              placeholder="Ask about my automation experience..."
+              placeholder="Ask about my experience, stack or projects..."
               aria-label="Message the portfolio assistant"
               maxLength={300}
               className="flex-1 min-w-0 bg-canvas text-ink placeholder:text-muted px-4 py-2.5 rounded-xl play:rounded-md text-base sm:text-sm outline-none focus:ring-2 focus:ring-accent/40 border border-line focus:border-accent/50 transition-all font-medium play:font-mono"

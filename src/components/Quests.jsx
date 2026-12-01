@@ -1,7 +1,7 @@
 import { Map as MapIcon, Lock, ExternalLink, ArrowUpRight } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { GithubIcon } from './BrandIcons';
-import { QUESTS } from '../data/quests';
+import { QUESTS, isPublished } from '../data/quests';
 import { PROFILE } from '../data/profile';
 import { useMode } from '../context/mode';
 
@@ -60,7 +60,13 @@ export const QuestCard = ({ quest }) => {
         </ul>
       )}
 
-      {(quest.links?.repo || quest.links?.demo) && (
+      {!isPublished(quest) && (
+        <p className="mt-auto pt-6 font-mono text-xs text-muted">
+          {isPlay ? '> Deploying… live link unlocking soon' : 'Live demo and code link coming soon'}
+        </p>
+      )}
+
+      {isPublished(quest) && (
         <div className="mt-auto pt-6 flex gap-4 text-sm font-bold">
           {quest.links.repo && (
             <a href={quest.links.repo} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-body hover:text-accent transition-colors">

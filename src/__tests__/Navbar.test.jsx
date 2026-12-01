@@ -17,13 +17,12 @@ describe('Navbar Component', () => {
     }
   });
 
-  it('uses plain link names in Recruiter Mode and hides empty sections', () => {
+  it('uses plain link names in Recruiter Mode', () => {
     renderWithMode(<Navbar darkMode toggleTheme={() => {}} />, { mode: 'recruiter' });
-    for (const name of ['About', 'Experience', 'Skills', 'Achievements', 'Contact']) {
+    for (const name of ['About', 'Experience', 'Projects', 'Skills', 'Achievements', 'Contact']) {
       expect(screen.getByRole('link', { name })).toBeInTheDocument();
     }
-    // No projects yet, so Recruiter Mode doesn't advertise the section
-    expect(screen.queryByRole('link', { name: /projects|quests/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /quests/i })).not.toBeInTheDocument();
   });
 
   it('renders the home button and scrolls to top when clicked', () => {

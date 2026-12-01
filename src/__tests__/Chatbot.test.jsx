@@ -43,12 +43,12 @@ describe('Chatbot Component', () => {
     render(<Chatbot />);
     openChat();
 
-    fireEvent.click(screen.getByRole('button', { name: /What automation frameworks has he built/i }));
-    expect(screen.getByText('What automation frameworks has he built?')).toBeInTheDocument();
-    expect(screen.queryByText(/Robot Framework implementations/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /What has he built with Go/i }));
+    expect(screen.getByText('What has he built with Go?')).toBeInTheDocument();
+    expect(screen.queryByText(/Telegraf input plugins/)).not.toBeInTheDocument();
 
     act(() => vi.advanceTimersByTime(600));
-    expect(screen.getByText(/Robot Framework implementations/)).toBeInTheDocument();
+    expect(screen.getByText(/Telegraf input plugins/)).toBeInTheDocument();
   });
 
   it('opens external links immediately so popup blockers allow them', () => {
@@ -75,6 +75,6 @@ describe('Chatbot Component', () => {
     expect(input).toHaveValue('');
 
     act(() => vi.advanceTimersByTime(600));
-    expect(screen.getByText(/core tech stack/)).toBeInTheDocument();
+    expect(screen.getByText(/His tech stack/)).toBeInTheDocument();
   });
 });

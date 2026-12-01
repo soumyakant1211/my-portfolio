@@ -2,7 +2,11 @@ import { screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { getVisibleSections, getNavLinks } from '../data/sections';
 import Quests, { QuestCard } from '../components/Quests';
+import { QUESTS, isPublished } from '../data/quests';
 import Achievements from '../components/Achievements';
+import Experience from '../components/Experience';
+import { CERTIFICATIONS } from '../data/achievements';
+import { EXPERIENCE, EDUCATION } from '../data/experience';
 import { renderWithMode } from './renderWithMode';
 
 const sampleQuest = {
@@ -21,16 +25,23 @@ describe('section visibility', () => {
     expect(getVisibleSections(true).map((s) => s.id)).toContain('projects');
   });
 
-  it('hides empty sections in Recruiter Mode', () => {
-    expect(getVisibleSections(false).map((s) => s.id)).not.toContain('projects');
-    expect(getNavLinks(false).map((l) => l.id)).toEqual(['about', 'experience', 'skills', 'achievements', 'contact']);
+  it('shows projects right after experience in Recruiter Mode once there are projects', () => {
+    expect(QUESTS.length).toBeGreaterThan(0);
+    expect(getNavLinks(false).map((l) => l.id)).toEqual(['about', 'experience', 'projects', 'skills', 'achievements', 'contact']);
   });
 });
 
 describe('Quests', () => {
-  it('shows locked quest slots while the quest log is empty', () => {
-    renderWithMode(<Quests index="04" />);
-    expect(screen.getAllByText(/quest locked/i)).toHaveLength(3);
+  it('renders every project, flagging the ones without a live link yet', () => {
+    renderWithMode(<Quests index="02" />, { mode: 'recruiter' });
+    for (const quest of QUESTS) expect(screen.getByRole('heading', { name: quest.title })).toBeInTheDocument();
+    const unpublished = QUESTS.filter((q) => !isPublished(q)).length;
+    expect(screen.queryAllByText('Live demo and code link coming soon')).toHaveLength(unpublished);
+  });
+
+  it('includes a RAG project with resume bullets for every project', () => {
+    expect(QUESTS.some((q) => q.stack.includes('pgvector') && /RAG/.test(q.title))).toBe(true);
+    for (const quest of QUESTS) expect(quest.resume.length).toBeGreaterThan(0);
   });
 
   it('renders a case study with game labels in Play Mode', () => {
@@ -53,13 +64,34 @@ describe('Achievements', () => {
     expect(screen.getByText('Rising Star')).toBeInTheDocument();
   });
 
-  it('marks awards as unlocked and shows reserved certification slots in Play Mode only', () => {
-    const { unmount } = renderWithMode(<Achievements index="05" />);
+  it('marks awards as unlocked and shows certification progress in Play Mode', () => {
+    renderWithMode(<Achievements index="05" />);
     expect(screen.getAllByText(/achievement unlocked/i)).toHaveLength(3);
-    expect(screen.getByText(/certifications · 0 unlocked/i)).toBeInTheDocument();
-    unmount();
+    expect(screen.getByText(`0 / ${CERTIFICATIONS.length} unlocked`)).toBeInTheDocument();
+    expect(screen.getAllByText('In training')).toHaveLength(CERTIFICATIONS.length);
+  });
 
+  it('labels unearned certifications as in progress in Recruiter Mode', () => {
     renderWithMode(<Achievements index="05" />, { mode: 'recruiter' });
-    expect(screen.queryByText(/certifications/i)).not.toBeInTheDocument();
+    for (const cert of CERTIFICATIONS) expect(screen.getByText(cert.name)).toBeInTheDocument();
+    expect(screen.getAllByText('In progress')).toHaveLength(CERTIFICATIONS.length);
+    expect(screen.queryByText(/unlocked/i)).not.toBeInTheDocument();
+  });
+});
+
+describe('Experience', () => {
+  it('shows the promotion path, clients and education', () => {
+    renderWithMode(<Experience index="01" />, { mode: 'recruiter' });
+    const [job] = EXPERIENCE;
+    expect(screen.getByRole('heading', { name: new RegExp(job.roles[0].title) })).toHaveTextContent('Promoted');
+    for (const role of job.roles) expect(screen.getByText(role.period)).toBeInTheDocument();
+    expect(screen.getByText(job.clients.join(' · '))).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: EDUCATION[0].degree })).toBeInTheDocument();
+  });
+
+  it('frames the promotion as a level up and education as the origin story in Play Mode', () => {
+    renderWithMode(<Experience index="01" />);
+    expect(screen.getByText(/level up/i)).toBeInTheDocument();
+    expect(screen.getByText(/origin story/i)).toBeInTheDocument();
   });
 });

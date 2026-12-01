@@ -1,6 +1,6 @@
-import { Award, Star, Trophy, Lock, BadgeCheck, ExternalLink } from 'lucide-react';
+import { Award, Star, Trophy, Lock, BadgeCheck, Hourglass, ExternalLink } from 'lucide-react';
 import SectionHeading from './SectionHeading';
-import { AWARDS, CERTIFICATIONS } from '../data/achievements';
+import { AWARDS, CERTIFICATIONS, isEarned } from '../data/achievements';
 import { useMode } from '../context/mode';
 
 const AWARD_ICONS = {
@@ -11,6 +11,7 @@ const AWARD_ICONS = {
 
 const Certifications = () => {
   const { isPlay } = useMode();
+  const earned = CERTIFICATIONS.filter(isEarned).length;
 
   if (CERTIFICATIONS.length === 0) {
     // Nothing to show recruiters yet; Play Mode hints that the slots exist
@@ -28,22 +29,42 @@ const Certifications = () => {
 
   return (
     <div className="mt-12">
-      <h3 className="mb-5 text-xl font-bold text-ink play:font-mono play:uppercase play:tracking-widest play:text-base">Certifications</h3>
+      <h3 className="mb-5 flex flex-wrap items-baseline gap-x-3 text-xl font-bold text-ink play:font-mono play:uppercase play:tracking-widest play:text-base">
+        Certifications
+        {isPlay && (
+          <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent-2">
+            {earned} / {CERTIFICATIONS.length} unlocked
+          </span>
+        )}
+      </h3>
       <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {CERTIFICATIONS.map((cert) => (
-          <li key={cert.id} className="panel p-6 flex gap-4">
-            <BadgeCheck size={24} className="text-accent shrink-0" aria-hidden="true" />
-            <div>
-              <p className="font-bold text-ink">{cert.name}</p>
-              <p className="text-sm text-body">{cert.issuer} · {cert.date}</p>
-              {cert.credentialUrl && (
-                <a href={cert.credentialUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline underline-offset-4">
-                  Verify credential <ExternalLink size={13} aria-hidden="true" />
-                </a>
-              )}
-            </div>
-          </li>
-        ))}
+        {CERTIFICATIONS.map((cert) => {
+          const done = isEarned(cert);
+          const Icon = done ? BadgeCheck : Hourglass;
+          return (
+            <li key={cert.id} className={`panel p-6 flex gap-4 ${done ? '' : 'border-dashed'}`}>
+              <Icon size={24} className={`shrink-0 ${done ? 'text-accent' : 'text-muted'}`} aria-hidden="true" />
+              <div>
+                <p className="font-bold text-ink leading-snug">{cert.name}</p>
+                <p className="mt-1 text-sm text-body">
+                  {cert.issuer} ·{' '}
+                  {done ? (
+                    cert.date
+                  ) : (
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-accent-2">
+                      {isPlay ? 'In training' : 'In progress'}
+                    </span>
+                  )}
+                </p>
+                {done && cert.credentialUrl && (
+                  <a href={cert.credentialUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline underline-offset-4">
+                    Verify credential <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

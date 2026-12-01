@@ -12,7 +12,8 @@ describe('New Game+ terminal commands', () => {
   it('describes the player', () => {
     expect(text(runCommand('whoami'))).toContain(PROFILE.name);
     const stats = text(runCommand('stats'));
-    expect(stats).toMatch(/CLASS\s+Backend · Automation · Cloud/);
+    expect(stats).toContain(`CLASS   ${PROFILE.classes.join(' · ')}`);
+    expect(stats).toContain(PROFILE.location);
     expect(stats).toMatch(/XP\s+\d+\+ years/);
   });
 
@@ -42,9 +43,11 @@ describe('New Game+ terminal commands', () => {
     expect(runCommand('exit').action).toEqual({ type: 'close' });
   });
 
-  it('shows locked quests and certifications while they are empty', () => {
-    expect(text(runCommand('quests'))).toMatch(/Quest log empty/);
-    expect(text(runCommand('achievements'))).toMatch(/0 unlocked/);
+  it('lists the projects and in-progress certifications', () => {
+    const quests = text(runCommand('quests'));
+    expect(quests).toMatch(/DBPulse/);
+    expect(quests).toMatch(/TestPilot/);
+    expect(text(runCommand('achievements'))).toMatch(/Terraform Associate.*in training/);
   });
 
   it('passes free text to the portfolio assistant, else reports unknown commands', () => {

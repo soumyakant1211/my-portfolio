@@ -5,11 +5,11 @@ import { PROFILE } from '../data/profile';
 describe('getBotReply', () => {
   it('answers every suggested prompt with its own topic', () => {
     const expected = {
+      'What agentic AI projects has he built?': /DBPulse[\s\S]*TestPilot/,
       'Tell me about his experience': /\d\+ years of experience/,
-      'What automation frameworks has he built?': /Robot Framework implementations/,
-      'What tools does he use?': /core tech stack/,
-      'Explain his CI/CD experience': /strong CI\/CD experience/,
-      'What is he currently learning?': /Currently exploring/,
+      'What has he built with Go?': /Telegraf input plugins in Go/,
+      'What is his tech stack?': /His tech stack/,
+      'What is he currently learning?': /Currently learning/,
       'Download resume': /resume/,
       'View GitHub': /GitHub profile/,
       'Connect on LinkedIn': /LinkedIn profile/,
@@ -43,8 +43,22 @@ describe('getBotReply', () => {
     expect(reply.action).toEqual({ type: 'scroll', id: 'contact' });
   });
 
+  it('answers specific topics before broad experience questions', () => {
+    expect(getBotReply('Explain his CI/CD experience').text).toMatch(/build validation time by 60%/);
+    expect(getBotReply('Does he know Kubernetes?').text).toMatch(/Helm charts/);
+    expect(getBotReply('Is he a full stack developer?').text).toMatch(/Full stack toolkit/);
+    expect(getBotReply('Where did he study?').text).toMatch(/Bachelor of Technology/);
+    expect(getBotReply('When was he promoted?').text).toMatch(/promoted from Software Engineer in Apr 2025/);
+  });
+
+  it('does not overclaim Playwright or Cypress expertise', () => {
+    const reply = getBotReply('Is he a Playwright expert?').text;
+    expect(reply).toMatch(/Hands-on web UI testing with Playwright and Cypress/);
+    expect(reply).not.toMatch(/expert/i);
+  });
+
   it('does not treat "framework" as a question about work history', () => {
-    expect(getBotReply('which frameworks?').text).toMatch(/Selenium automation frameworks/);
+    expect(getBotReply('which frameworks?').text).toMatch(/test frameworks with PyTest, Selenium and Robot Framework/);
   });
 
   it('only greets when the message starts with a greeting', () => {
@@ -55,9 +69,11 @@ describe('getBotReply', () => {
     expect(getBotReply('what is this').text).toBe(FALLBACK_REPLY);
   });
 
-  it('answers project and certification questions while those lists are empty', () => {
-    expect(getBotReply('Do you have any projects?').text).toMatch(/being written up/);
-    expect(getBotReply('Any certifications?').text).toMatch(/working toward/);
+  it('answers project, AI and certification questions from the data', () => {
+    expect(getBotReply('Do you have any projects?').text).toMatch(/agentic AI projects/);
+    expect(getBotReply('Has he worked with RAG?').text).toMatch(/DBPulse/);
+    expect(getBotReply('Has he worked with RAG?').action).toEqual({ type: 'scroll', id: 'projects' });
+    expect(getBotReply('Any certifications?').text).toMatch(/Terraform Associate.*in progress/);
   });
 
   it('builds answers from the page data', () => {

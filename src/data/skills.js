@@ -3,26 +3,32 @@
 export const SKILL_TIERS = [
   { id: 'main', play: 'Main Weapons', plain: 'Core Strengths', glyph: '★' },
   { id: 'proficient', play: 'Equipped', plain: 'Proficient', glyph: '◆' },
+  { id: 'support', play: 'Support Skills', plain: 'Testing & Quality', glyph: '✚' },
 ];
 
 export const SKILLS = [
-  { name: 'Python', tier: 'main', evidence: 'Automation utilities, PyTest suites and AWS S3 tooling' },
-  { name: 'Selenium', tier: 'main', evidence: 'Framework for system integration and end-to-end testing' },
-  { name: 'PyTest', tier: 'main', evidence: 'Regression suites — execution time cut by 40%' },
-  { name: 'CI/CD (Jenkins, CircleCI)', tier: 'main', evidence: 'Build validation time cut by 60%' },
-  { name: 'API Testing (Postman)', tier: 'proficient', evidence: '~95% endpoint coverage' },
-  { name: 'Robot Framework', tier: 'proficient', evidence: 'Keyword-driven integration suites' },
-  { name: 'Playwright', tier: 'proficient' },
-  { name: 'AWS (S3, IAM)', tier: 'proficient', evidence: 'Automated artifact uploads to S3' },
-  { name: 'JavaScript', tier: 'proficient' },
+  { name: 'Agentic AI & RAG', tier: 'main', evidence: 'DBPulse and TestPilot agents — LangGraph, Amazon Bedrock, pgvector' },
+  { name: 'Python', tier: 'main', evidence: 'Agents, document/PDF and Amazon S3 tooling, PyTest frameworks' },
+  { name: 'Go', tier: 'main', evidence: 'Custom Telegraf plugins collecting metrics from 8 managed databases' },
+  { name: 'AWS', tier: 'main', evidence: 'Bedrock, RDS database metrics and Amazon S3 pipelines' },
+  { name: 'FastAPI, Django, Flask & REST APIs', tier: 'proficient', evidence: 'Agent backends; validated APIs to ~95% endpoint coverage' },
+  { name: 'React', tier: 'proficient', evidence: 'Agent chat and review UIs, this portfolio' },
+  { name: 'PostgreSQL (pgvector) & MongoDB', tier: 'proficient', evidence: 'Vector search for RAG retrieval' },
+  { name: 'Helm & Docker', tier: 'proficient', evidence: 'Helm charts deploying Go plugins to global and China dev clusters' },
+  { name: 'CI/CD (Jenkins, CircleCI, GitHub Actions)', tier: 'proficient', evidence: 'Build validation time cut by 60%' },
+  { name: 'PyTest, Selenium & Robot Framework', tier: 'support', evidence: 'Reusable frameworks — coverage ~90%, regression time cut by 40%' },
+  { name: 'Playwright & Cypress', tier: 'support', evidence: 'Hands-on web UI testing; TestPilot generates Playwright suites' },
+  { name: 'LLM Evaluation', tier: 'support', evidence: 'Golden-question PyTest suites for agent answers' },
 ];
 
-// Full toolbox, grouped. "Loadout" in Play Mode.
+// Full toolbox, grouped. "Loadout" in Play Mode and the resume's Technical Skills section.
 export const LOADOUT = [
-  { slot: 'Automation', items: ['Selenium', 'Playwright', 'Robot Framework', 'PyTest'] },
-  { slot: 'Languages', items: ['Python', 'JavaScript'] },
-  { slot: 'CI/CD', items: ['Jenkins', 'CircleCI', 'GitHub Actions'] },
-  { slot: 'Cloud', items: ['AWS S3', 'AWS IAM', 'Cloud Workflows'] },
-  { slot: 'API Testing', items: ['Postman', 'REST Assured', 'Requests'] },
-  { slot: 'Tools & VCS', items: ['Git', 'GitHub', 'Bitbucket'] },
+  { slot: 'AI & LLMs', items: ['Agentic AI', 'LangGraph', 'LangChain', 'RAG', 'Amazon Bedrock', 'pgvector', 'Prompt Engineering', 'LLM Evaluation'] },
+  { slot: 'Languages', items: ['Python', 'Go', 'JavaScript', 'SQL', 'Rust (foundational)'] },
+  { slot: 'Frontend & Backend', items: ['React', 'FastAPI', 'Django', 'Flask', 'REST APIs'] },
+  { slot: 'Databases', items: ['PostgreSQL', 'MongoDB', 'MySQL'] },
+  { slot: 'Cloud & DevOps', items: ['AWS (Bedrock, S3, RDS, IAM)', 'Docker', 'Helm', 'Telegraf', 'Jenkins', 'CircleCI', 'GitHub Actions'] },
+  { slot: 'Testing', items: ['PyTest', 'Playwright', 'Cypress', 'Selenium', 'Robot Framework', 'Postman'] },
+  { slot: 'Tools & Practices', items: ['Git', 'GitHub', 'Bitbucket', 'Jira', 'SDLC', 'Agile / Scrum'] },
+  { slot: 'Operating Systems', items: ['Linux', 'Windows'] },
 ];

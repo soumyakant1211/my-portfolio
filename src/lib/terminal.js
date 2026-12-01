@@ -1,7 +1,7 @@
 import { PROFILE } from '../data/profile';
-import { SKILLS } from '../data/skills';
+import { SKILLS, SKILL_TIERS } from '../data/skills';
 import { QUESTS } from '../data/quests';
-import { AWARDS, CERTIFICATIONS } from '../data/achievements';
+import { AWARDS, CERTIFICATIONS, isEarned } from '../data/achievements';
 import { SECTIONS } from '../data/sections';
 import { getCareerLength, formatExperience, formatUptime } from './career';
 import { getBotReply, FALLBACK_REPLY } from './chatbot';
@@ -17,7 +17,7 @@ const SECTION_IDS = ['about', ...SECTIONS.map((section) => section.id)];
 const HELP = `Available commands:
   whoami            who is this player?
   stats             class, XP and status
-  skills            main weapons and equipped skills
+  skills            main weapons, equipped and support skills
   quests            projects / case studies
   achievements      awards and certifications
   focus             current focus areas
@@ -58,6 +58,7 @@ export function runCommand(rawInput) {
           `CLASS   ${PROFILE.classes.join(' · ')}`,
           `XP      ${formatExperience(career)}`,
           `GUILD   ${PROFILE.company}`,
+          `REGION  ${PROFILE.location}`,
           `UPTIME  ${formatUptime(career)}`,
           `STATUS  ${PROFILE.openToWork ? 'Open to new quests' : 'On a quest'}`,
         ].join('\n'),
@@ -65,7 +66,10 @@ export function runCommand(rawInput) {
     }
     case 'skills':
       return out(
-        SKILLS.map((skill) => `${skill.tier === 'main' ? '★' : '◆'} ${skill.name}${skill.evidence ? ` — ${skill.evidence}` : ''}`).join('\n'),
+        SKILLS.map((skill) => {
+          const glyph = SKILL_TIERS.find((tier) => tier.id === skill.tier)?.glyph ?? '·';
+          return `${glyph} ${skill.name}${skill.evidence ? ` — ${skill.evidence}` : ''}`;
+        }).join('\n'),
       );
     case 'quests':
       return out(
@@ -78,7 +82,7 @@ export function runCommand(rawInput) {
         [
           ...AWARDS.map((award) => `🏆 ${award.title} (${award.date})`),
           CERTIFICATIONS.length
-            ? CERTIFICATIONS.map((cert) => `✔ ${cert.name} — ${cert.issuer}`).join('\n')
+            ? CERTIFICATIONS.map((cert) => `${isEarned(cert) ? '✔' : '⧗'} ${cert.name} — ${isEarned(cert) ? cert.date : 'in training'}`).join('\n')
             : 'Certifications: 0 unlocked (in training)',
         ].join('\n'),
       );
