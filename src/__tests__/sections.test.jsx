@@ -5,7 +5,7 @@ import Quests, { QuestCard } from '../components/Quests';
 import { QUESTS, isPublished } from '../data/quests';
 import Achievements from '../components/Achievements';
 import Experience from '../components/Experience';
-import { CERTIFICATIONS } from '../data/achievements';
+import { AWARDS, CERTIFICATIONS } from '../data/achievements';
 import { EXPERIENCE, EDUCATION } from '../data/experience';
 import { renderWithMode } from './renderWithMode';
 
@@ -58,15 +58,22 @@ describe('Quests', () => {
 });
 
 describe('Achievements', () => {
-  it('shows awards in both modes', () => {
+  it('shows every award, with a photo where there is one', () => {
     renderWithMode(<Achievements index="05" />, { mode: 'recruiter' });
-    expect(screen.getAllByRole('img')).toHaveLength(3);
+    expect(screen.getAllByRole('heading', { level: 3 }).filter((h) => AWARDS.some((a) => a.title === h.textContent))).toHaveLength(AWARDS.length);
+    expect(screen.getAllByRole('img')).toHaveLength(AWARDS.filter((a) => a.image).length);
+    expect(screen.getByText('Spot Award')).toBeInTheDocument();
     expect(screen.getByText('Rising Star')).toBeInTheDocument();
+  });
+
+  it('lists awards newest first', () => {
+    expect(AWARDS[0]).toMatchObject({ title: 'Spot Award', date: 'Nov 2026' });
+    expect(AWARDS.map((a) => a.date)).toEqual(['Nov 2026', 'Sep 2026', 'Nov 2024', 'May 2024', 'Feb 2023']);
   });
 
   it('marks awards as unlocked and shows certification progress in Play Mode', () => {
     renderWithMode(<Achievements index="05" />);
-    expect(screen.getAllByText(/achievement unlocked/i)).toHaveLength(3);
+    expect(screen.getAllByText(/achievement unlocked/i)).toHaveLength(AWARDS.length);
     expect(screen.getByText(`0 / ${CERTIFICATIONS.length} unlocked`)).toBeInTheDocument();
     expect(screen.getAllByText('In training')).toHaveLength(CERTIFICATIONS.length);
   });

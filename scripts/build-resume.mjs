@@ -93,8 +93,13 @@ const certifications = [
   .filter(Boolean)
   .join('');
 
-// One line: the reasons are already covered by the experience bullets
-const awards = `<p>${AWARDS.map((award) => `<strong>${esc(award.title)}</strong> (${esc(award.date)})`).join(' · ')}</p>`;
+// One line: the reasons are already covered by the experience bullets.
+// Repeat wins are grouped, e.g. "Monthly I Appreciate (Sep 2026, Nov 2024)".
+const awardDates = new Map();
+for (const award of AWARDS) awardDates.set(award.title, [...(awardDates.get(award.title) ?? []), award.date]);
+const awards = `<p>${[...awardDates]
+  .map(([title, dates]) => `<strong>${esc(title)}</strong> (${esc(dates.join(', '))})`)
+  .join(' · ')}</p>`;
 
 const html = `<!doctype html>
 <html lang="en">

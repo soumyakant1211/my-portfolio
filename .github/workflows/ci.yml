@@ -40,7 +40,9 @@ jobs:
 
   e2e:
     name: E2E Tests (Playwright)
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest now resolves to Ubuntu 26.04, which Playwright 1.60's
+    # `install --with-deps` doesn't support yet. Revisit after upgrading Playwright.
+    runs-on: ubuntu-24.04
     needs: quality
 
     steps:

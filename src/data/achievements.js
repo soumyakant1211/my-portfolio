@@ -1,5 +1,24 @@
 // Awards and milestones, newest first. Also feeds the resume.
+// `image` is optional; awards without a photo show an emblem instead.
 export const AWARDS = [
+  {
+    id: 'spot-award-2026',
+    title: 'Spot Award',
+    date: 'Nov 2026',
+    icon: 'medal',
+    description:
+      'For ownership of the J&J DB Observability project: enabling the metrics collectors for the Global and IC China deployments so dashboards and alerts were completed on schedule.',
+    short: 'Ownership of DB Observability collectors for Global and IC China deployments',
+  },
+  {
+    id: 'monthly-i-appreciate-2026',
+    title: 'Monthly I Appreciate',
+    date: 'Sep 2026',
+    icon: 'award',
+    description:
+      'For implementing database metrics collection across every existing database in all accounts, learning new technologies and collaborating with cross-functional teams.',
+    short: 'Database metrics collection across all accounts',
+  },
   {
     id: 'monthly-i-appreciate',
     title: 'Monthly I Appreciate',
